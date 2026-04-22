@@ -1,0 +1,15 @@
+{
+  "name": "jarvis-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop voice assistant shell for the local Jarvis runtime.",
+  "main": "desktop/main.js",
+  "scripts": {
+    "assistant:web": "python3 dashboard/server.py",
+    "desktop:start": "electron .",
+    "desktop:dev": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.5.1"
+  }
+}

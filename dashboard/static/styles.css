@@ -1,0 +1,389 @@
+:root {
+  --shell: rgba(8, 11, 14, 0.94);
+  --shell-edge: rgba(160, 230, 245, 0.16);
+  --panel: rgba(12, 16, 20, 0.9);
+  --panel-strong: rgba(16, 20, 24, 0.96);
+  --line: rgba(160, 230, 245, 0.14);
+  --line-strong: rgba(160, 230, 245, 0.3);
+  --text: #edf6f7;
+  --muted: #86a1a8;
+  --ice: #b8f1ff;
+  --cyan: #89dff1;
+  --amber: #e6b37a;
+  --shadow: 0 30px 120px rgba(0, 0, 0, 0.44);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  color: var(--text);
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(137, 223, 241, 0.09), transparent 28%),
+    radial-gradient(circle at 78% 82%, rgba(230, 179, 122, 0.06), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 38%);
+  pointer-events: none;
+}
+
+.overlay-shell {
+  position: relative;
+  width: min(100vw - 18px, 548px);
+  margin: 9px auto;
+  padding: 12px 14px 16px;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(21, 26, 32, 0.24), transparent 16%),
+    linear-gradient(180deg, rgba(6, 8, 11, 0.96) 0%, rgba(8, 11, 15, 0.92) 100%);
+  border: 1px solid var(--shell-edge);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(26px) saturate(1.1);
+  overflow: hidden;
+}
+
+.overlay-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(130deg, rgba(255, 255, 255, 0.04), transparent 18%),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.016) 0,
+      rgba(255, 255, 255, 0.016) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.overlay-shell::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+.drag-cap {
+  width: 90px;
+  height: 5px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-app-region: drag;
+}
+
+.assistant-stage {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  z-index: 1;
+}
+
+.identity-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.identity-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.presence-label,
+.response-label,
+.presence-note {
+  margin: 0;
+}
+
+.presence-label {
+  font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  font-size: 0.78rem;
+  color: var(--ice);
+}
+
+.presence-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.status-line {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.orb-stage {
+  position: relative;
+  min-height: 392px;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(137, 223, 241, 0.1), transparent 30%),
+    linear-gradient(180deg, rgba(9, 13, 16, 0.98) 0%, rgba(7, 9, 12, 0.94) 100%);
+  border: 1px solid rgba(160, 230, 245, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 -24px 60px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+
+.orb-stage:focus-visible {
+  border-color: rgba(160, 230, 245, 0.38);
+}
+
+.orb-grid,
+.orb-meridian,
+.orb-horizon {
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+}
+
+.orb-grid {
+  inset: 14% 8%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(137, 223, 241, 0.035) 0, rgba(137, 223, 241, 0.02) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: 0.38;
+  filter: blur(0.2px);
+}
+
+.orb-meridian {
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  border: 1px solid rgba(137, 223, 241, 0.14);
+}
+
+.orb-meridian-a {
+  transform: rotate(17deg) scaleX(0.78);
+}
+
+.orb-meridian-b {
+  transform: rotate(-24deg) scaleY(0.7);
+  border-color: rgba(230, 179, 122, 0.12);
+}
+
+.orb-horizon {
+  width: 64%;
+  height: 22%;
+  border-radius: 50%;
+  border-top: 1px solid rgba(137, 223, 241, 0.24);
+  border-bottom: 1px solid rgba(137, 223, 241, 0.08);
+  transform: translateY(22%);
+  opacity: 0.9;
+}
+
+#orb-canvas {
+  width: min(382px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(184, 241, 255, 0.14), transparent 28%),
+    radial-gradient(circle at 50% 50%, rgba(24, 35, 40, 0.9), rgba(6, 8, 12, 0.98) 72%);
+  border: 1px solid rgba(160, 230, 245, 0.14);
+  box-shadow:
+    inset 0 0 80px rgba(137, 223, 241, 0.08),
+    inset 0 0 14px rgba(255, 255, 255, 0.03);
+}
+
+.orb-center {
+  position: absolute;
+  display: grid;
+  gap: 6px;
+  width: 220px;
+  text-align: center;
+  pointer-events: none;
+}
+
+#state-text {
+  margin: 0;
+  font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  font-size: 3.15rem;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+  color: var(--text);
+}
+
+#state-subtext,
+.console-line p,
+.hint-line {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.console-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.console-line {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 13px 14px 13px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.012));
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.console-line-heard {
+  border-left: 1px solid rgba(137, 223, 241, 0.38);
+}
+
+.console-line-jarvis {
+  border-left: 1px solid rgba(230, 179, 122, 0.42);
+  background:
+    linear-gradient(135deg, rgba(137, 223, 241, 0.06), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.012));
+}
+
+.response-label {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.68rem;
+  color: var(--ice);
+  padding-top: 2px;
+}
+
+.console-line p {
+  color: var(--text);
+}
+
+.action-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  color: var(--muted);
+  font-size: 0.82rem;
+  backdrop-filter: blur(8px);
+}
+
+.action-pill strong {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.hint-line {
+  text-align: center;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+
+body.state-listening .orb-stage,
+body.state-transcribing .orb-stage,
+body.state-speaking .orb-stage {
+  box-shadow:
+    0 0 0 1px rgba(160, 230, 245, 0.05),
+    0 0 40px rgba(137, 223, 241, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 -24px 60px rgba(0, 0, 0, 0.22);
+}
+
+body.state-thinking .orb-stage,
+body.state-acting .orb-stage {
+  box-shadow:
+    0 0 0 1px rgba(230, 179, 122, 0.05),
+    0 0 40px rgba(230, 179, 122, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 -24px 60px rgba(0, 0, 0, 0.22);
+}
+
+body.state-thinking #state-text,
+body.state-acting #state-text {
+  color: #f3c38d;
+}
+
+body.state-speaking .status-line,
+body.state-listening .status-line,
+body.state-transcribing .status-line {
+  border-color: rgba(137, 223, 241, 0.14);
+  color: var(--ice);
+}
+
+body.state-thinking .status-line,
+body.state-acting .status-line {
+  border-color: rgba(230, 179, 122, 0.14);
+  color: #f3c38d;
+}
+
+@media (max-width: 620px) {
+  .overlay-shell {
+    width: min(100vw - 10px, 100%);
+    margin: 5px auto;
+    padding: 10px 10px 14px;
+  }
+
+  .identity-bar {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .status-line {
+    justify-self: start;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .orb-stage {
+    min-height: 340px;
+  }
+
+  #orb-canvas {
+    width: min(332px, 100%);
+  }
+
+  .console-line {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

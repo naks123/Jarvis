@@ -1,0 +1,73 @@
+[memory]
+db_path = "~/.local/share/jarvis-system/memory.sqlite3"
+
+[voice]
+provider = "system"
+enabled = true
+command = "say"
+voice = "Daniel"
+prefix = "Sir,"
+elevenlabs_api_key = ""
+elevenlabs_voice_id = "pNInz6obpgDQGcFmaJgB"
+elevenlabs_model_id = "eleven_flash_v2_5"
+stability = 0.5
+similarity_boost = 0.8
+style = 0.0
+use_speaker_boost = true
+default_spoken_responses = true
+
+[claude]
+default_mode = "development"
+hook_name = "jarvis-voice"
+
+[model]
+provider = "claude-cli"
+claude_model = "sonnet"
+claude_effort = "medium"
+openai_model = "gpt-4.1-mini"
+openai_api_key = ""
+ollama_model = "qwen2.5:7b"
+ollama_base_url = "http://127.0.0.1:11434"
+
+[agent]
+max_steps = 6
+planner_enabled = true
+planning_threshold = 2
+max_actions_per_step = 3
+tool_retry_count = 2
+root_path = "~"
+log_path = "~/.local/share/jarvis-system/logs/agent-runs.jsonl"
+
+[search]
+provider = "duckduckgo"
+endpoint = ""
+api_key = ""
+
+[browser]
+provider = "playwright"
+headless = true
+
+[speech_input]
+provider = "browser"
+wake_word = "Jarvis"
+continuous_listening = false
+openai_model = "whisper-1"
+local_model = "tiny.en"
+local_compute_type = "int8"
+silence_ms = 2200
+max_recording_ms = 15000
+
+[modes.default]
+style = "terse"
+
+[modes.development]
+style = "brief"
+
+[modes.writing]
+style = "normal"
+
+[modes.research]
+style = "normal"
+
+[modes.conversation]
+style = "normal"
